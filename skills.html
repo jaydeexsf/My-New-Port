@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills - Jaydee</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .skill-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .skill-card:hover::before {
+            left: 100%;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .skill-bar {
+            transition: width 2s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .tech-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .tech-icon:hover {
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold text-gradient">Jaydee</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-gray-900">Home</a>
+                    <a href="about.html" class="nav-link text-gray-700 hover:text-gray-900">About</a>
+                    <a href="skills.html" class="nav-link text-gray-700 hover:text-gray-900 text-gradient">Skills</a>
+                    <a href="projects.html" class="nav-link text-gray-700 hover:text-gray-900">Projects</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-gray-900">Contact</a>
+                </div>
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white/90 backdrop-blur-md border-t border-gray-200" id="mobile-menu">
+            <div class="px-4 py-2 space-y-2">
+                <a href="index.html" class="block py-2 text-gray-700 hover:text-gray-900 transition-colors">Home</a>
+                <a href="about.html" class="block py-2 text-gray-700 hover:text-gray-900 transition-colors">About</a>
+                <a href="skills.html" class="block py-2 text-gray-700 hover:text-gray-900 transition-colors">Skills</a>
+                <a href="projects.html" class="block py-2 text-gray-700 hover:text-gray-900 transition-colors">Projects</a>
+                <a href="contact.html" class="block py-2 text-gray-700 hover:text-gray-900 transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-20 pb-16 bg-gradient-to-br from-blue-50 to-purple-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                    <span class="text-gradient">Skills & Expertise</span>
+                </h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Technologies and tools I use to bring ideas to life
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Overview -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <h2 class="text-4xl font-bold mb-8 text-gradient">Technical Proficiency</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        With over 3 years of experience in full-stack development, I've mastered a wide range of 
+                        technologies and frameworks. My expertise spans from frontend user interfaces to backend 
+                        systems and database management.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-gradient mb-2">95%</div>
+                            <div class="text-gray-600">Frontend Development</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-gradient mb-2">90%</div>
+                            <div class="text-gray-600">Backend Development</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-gradient mb-2">85%</div>
+                            <div class="text-gray-600">Database Design</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-gradient mb-2">80%</div>
+                            <div class="text-gray-600">DevOps & Cloud</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <div class="chart-container">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Frontend Skills -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-gradient">Frontend Development</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Creating beautiful and responsive user interfaces</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="skill-card bg-white p-8 rounded-md shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-500 rounded-md flex items-center justify-center mr-4">
+                            <i class="fab fa-react text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold">React & Next.js</h3>
+                            <p class="text-gray-600 text-sm">Advanced</p>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700">Proficiency</span>
+                            <span class="text-gray-500">95%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-blue-500 to-blue-600 skill-bar h-3 rounded-full" style="width: 0%" data-width="95%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">Component architecture, hooks, state management, SSR/SSG</p>
+                </div>
+                
+                <div class="skill-card bg-white p-8 rounded-md shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-yellow-500 rounded-md flex items-center justify-center mr-4">
+                            <i class="fab fa-js-square text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold">JavaScript & TypeScript</h3>
+                            <p class="text-gray-600 text-sm">Expert</p>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700">Proficiency</span>
+                            <span class="text-gray-500">90%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-yellow-500 to-yellow-600 skill-bar h-3 rounded-full" style="width: 0%" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">ES6+, async programming, type safety, modern patterns</p>
+                </div>
+                
+                <div class="skill-card bg-white p-8 rounded-md shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-cyan-500 rounded-md flex items-center justify-center mr-4">
+                            <i class="fab fa-css3-alt text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold">CSS & Tailwind</h3>
+                            <p class="text-gray-600 text-sm">Advanced</p>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700">Proficiency</span>
+                            <span class="text-gray-500">95%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-cyan-500 to-cyan-600 skill-bar h-3 rounded-full" style="width: 0%" data-width="95%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">Responsive design, animations, utility-first approach</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Backend Skills -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-gradient">Backend Development</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Building robust and scalable server-side applications</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="skill-card bg-white p-8 rounded-md shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-green-500 rounded-md flex items-center justify-center mr-4">
+                            <i class="fab fa-node-js text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold">Node.js & Express</h3>
+                            <p class="text-gray-600 text-sm">Advanced</p>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700">Proficiency</span>
+                            <span class="text-gray-500">90%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-green-500 to-green-600 skill-bar h-3 rounded-full" style="width: 0%" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">REST APIs, middleware, authentication, real-time apps</p>
+                </div>
+                
+                <div class="skill-card bg-white p-8 rounded-md shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-500 rounded-md flex items-center justify-center mr-4">
+                            <i class="fab fa-python text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold">Python & Django</h3>
+                            <p class="text-gray-600 text-sm">Intermediate</p>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700">Proficiency</span>
+                            <span class="text-gray-500">75%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-blue-500 to-blue-600 skill-bar h-3 rounded-full" style="width: 0%" data-width="75%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">Web frameworks, data processing, automation</p>
+                </div>
+                
+                <div class="skill-card bg-white p-8 rounded-md shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-orange-500 rounded-md flex items-center justify-center mr-4">
+                            <i class="fas fa-database text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold">MongoDB & PostgreSQL</h3>
+                            <p class="text-gray-600 text-sm">Advanced</p>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700">Proficiency</span>
+                            <span class="text-gray-500">85%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-orange-500 to-orange-600 skill-bar h-3 rounded-full" style="width: 0%" data-width="85%"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">Database design, optimization, NoSQL & SQL</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools & Technologies -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-gradient">Tools & Technologies</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Development tools and platforms I work with</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+                <div class="fade-in text-center group">
+                    <div class="w-16 h-16 bg-white rounded-md shadow-lg flex items-center justify-center mx-auto mb-4 group-hover:shadow-xl transition-all tech-icon">
+                        <i class="fab fa-git-alt text-2xl text-orange-500"></i>
+                    </div>
+                    <h3 class="font-semibold">Git</h3>
+                </div>
+                
+                <div class="fade-in text-center group">
+                    <div class="w-16 h-16 bg-white rounded-md shadow-lg flex items-center justify-center mx-auto mb-4 group-hover:shadow-xl transition-all tech-icon">
+                        <i class="fab fa-docker text-2xl text-blue-500"></i>
+                    </div>
+                    <h3 class="font-semibold">Docker</h3>
+                </div>
+                
+                <div class="fade-in text-center group">
+                    <div class="w-16 h-16 bg-white rounded-md shadow-lg flex items-center justify-center mx-auto mb-4 group-hover:shadow-xl transition-all tech-icon">
+                        <i class="fab fa-aws text-2xl text-orange-500"></i>
+                    </div>
+                    <h3 class="font-semibold">AWS</h3>
+                </div>
+                
+                <div class="fade-in text-center group">
+                    <div class="w-16 h-16 bg-white rounded-md shadow-lg flex items-center justify-center mx-auto mb-4 group-hover:shadow-xl transition-all tech-icon">
+                        <i class="fab fa-figma text-2xl text-purple-500"></i>
+                    </div>
+                    <h3 class="font-semibold">Figma</h3>
+                </div>
+                
+                <div class="fade-in text-center group">
+                    <div class="w-16 h-16 bg-white rounded-md shadow-lg flex items-center justify-center mx-auto mb-4 group-hover:shadow-xl transition-all tech-icon">
+                        <i class="fas fa-terminal text-2xl text-gray-600"></i>
+                    </div>
+                    <h3 class="font-semibold">Terminal</h3>
+                </div>
+                
+                <div class="fade-in text-center group">
+                    <div class="w-16 h-16 bg-white rounded-md shadow-lg flex items-center justify-center mx-auto mb-4 group-hover:shadow-xl transition-all tech-icon">
+                        <i class="fab fa-vscode text-2xl text-blue-500"></i>
+                    </div>
+                    <h3 class="font-semibold">VS Code</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-gradient">Certifications & Learning</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Continuous learning and professional development</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="fade-in bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-md card-hover">
+                    <div class="w-16 h-16 bg-blue-500 rounded-md flex items-center justify-center mb-6">
+                        <i class="fas fa-certificate text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Full Stack Development</h3>
+                    <p class="text-gray-600 mb-4">Comprehensive certification covering modern web development technologies and best practices.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-calendar mr-2"></i>
+                        <span>Completed 2023</span>
+                    </div>
+                </div>
+                
+                <div class="fade-in bg-gradient-to-br from-green-50 to-emerald-100 p-8 rounded-md card-hover">
+                    <div class="w-16 h-16 bg-green-500 rounded-md flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Cybersecurity Fundamentals</h3>
+                    <p class="text-gray-600 mb-4">Security best practices, threat assessment, and secure coding techniques.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-calendar mr-2"></i>
+                        <span>In Progress</span>
+                    </div>
+                </div>
+                
+                <div class="fade-in bg-gradient-to-br from-purple-50 to-violet-100 p-8 rounded-md card-hover">
+                    <div class="w-16 h-16 bg-purple-500 rounded-md flex items-center justify-center mb-6">
+                        <i class="fas fa-cloud text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Cloud Architecture</h3>
+                    <p class="text-gray-600 mb-4">AWS services, cloud deployment strategies, and scalable infrastructure design.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-calendar mr-2"></i>
+                        <span>Planned 2024</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-gradient">Jaydee</h3>
+                    <p class="text-gray-300 mb-4">Full Stack Developer crafting digital experiences with modern technologies.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <div class="space-y-2">
+                        <a href="index.html" class="block text-gray-300 hover:text-white transition-colors">Home</a>
+                        <a href="about.html" class="block text-gray-300 hover:text-white transition-colors">About</a>
+                        <a href="skills.html" class="block text-gray-300 hover:text-white transition-colors">Skills</a>
+                        <a href="projects.html" class="block text-gray-300 hover:text-white transition-colors">Projects</a>
+                        <a href="contact.html" class="block text-gray-300 hover:text-white transition-colors">Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p><i class="fas fa-envelope mr-2"></i>jaydee@email.com</p>
+                        <p><i class="fas fa-phone mr-2"></i>+27 (0) 82 123 4567</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>Polokwane, South Africa</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 Jaydee. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animate skill bars when they come into view
+        const skillBars = document.querySelectorAll('.skill-bar');
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const width = entry.target.getAttribute('data-width');
+                    entry.target.style.width = width;
+                }
+            });
+        }, { threshold: 0.5 });
+
+        skillBars.forEach(bar => {
+            skillObserver.observe(bar);
+        });
+
+        // Skills Chart
+        const ctx = document.getElementById('skillsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Frontend', 'Backend', 'Database', 'DevOps'],
+                datasets: [{
+                    data: [35, 30, 20, 15],
+                    backgroundColor: [
+                        '#667eea',
+                        '#764ba2',
+                        '#f093fb',
+                        '#f5576c'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

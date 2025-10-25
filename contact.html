@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Jaydee</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .contact-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pulse-slow {
+            animation: pulse-slow 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .success-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .error-message {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+        
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold text-gradient">Jaydee</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-gray-900">Home</a>
+                    <a href="about.html" class="nav-link text-gray-700 hover:text-gray-900">About</a>
+                    <a href="skills.html" class="nav-link text-gray-700 hover:text-gray-900">Skills</a>
+                    <a href="projects.html" class="nav-link text-gray-700 hover:text-gray-900">Projects</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-gray-900 text-gradient">Contact</a>
+                </div>
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white/90 backdrop-blur-md border-t border-gray-200" id="mobile-menu">
+            <div class="px-4 py-2 space-y-2">
+                <a href="index.html" class="block py-2 text-gray-700 hover:text-gray-900 transition-colors">Home</a>
+                <a href="about.html" class="block py-2 text-gray-700 hover:text-gray-900 transition-colors">About</a>
+                <a href="skills.html" class="block py-2 text-gray-700 hover:text-gray-900 transition-colors">Skills</a>
+                <a href="projects.html" class="block py-2 text-gray-700 hover:text-gray-900 transition-colors">Projects</a>
+                <a href="contact.html" class="block py-2 text-gray-700 hover:text-gray-900 transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-20 pb-16 bg-gradient-to-br from-indigo-50 to-purple-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                    <span class="text-gradient">Get In Touch</span>
+                </h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Ready to work together? Let's discuss your next project
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Contact Info -->
+                <div class="fade-in">
+                    <h2 class="text-4xl font-bold mb-8 text-gradient">Let's Connect</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        I'm always interested in new opportunities and exciting projects. 
+                        Whether you have a question or just want to say hi, I'll try my best to get back to you!
+                    </p>
+                    
+                    <div class="space-y-6 mb-12">
+                        <div class="contact-card bg-white p-6 rounded-md shadow-lg border border-gray-200">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-blue-500 rounded-md flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold">Email</h3>
+                                    <p class="text-gray-600">jaydee@email.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card bg-white p-6 rounded-md shadow-lg border border-gray-200">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-green-500 rounded-md flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold">Phone</h3>
+                                    <p class="text-gray-600">+27 (0) 82 123 4567</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card bg-white p-6 rounded-md shadow-lg border border-gray-200">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-purple-500 rounded-md flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold">Location</h3>
+                                    <p class="text-gray-600">Polokwane, South Africa</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">Follow Me</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-gray-900 text-white rounded-md flex items-center justify-center hover:bg-gray-800 transition-colors">
+                                <i class="fab fa-github text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-blue-600 text-white rounded-md flex items-center justify-center hover:bg-blue-700 transition-colors">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-blue-400 text-white rounded-md flex items-center justify-center hover:bg-blue-500 transition-colors">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-pink-500 text-white rounded-md flex items-center justify-center hover:bg-pink-600 transition-colors">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Availability -->
+                    <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-md border border-green-200">
+                        <div class="flex items-center mb-2">
+                            <div class="w-3 h-3 bg-green-500 rounded-full mr-3 pulse-slow"></div>
+                            <h3 class="text-lg font-semibold text-green-800">Available for Work</h3>
+                        </div>
+                        <p class="text-green-700">Currently accepting new projects and opportunities</p>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="fade-in">
+                    <div class="bg-white p-8 rounded-md shadow-lg border border-gray-200">
+                        <h3 class="text-2xl font-semibold mb-6">Send me a message</h3>
+                        
+                        <!-- Success/Error Messages -->
+                        <div id="success-message" class="success-message hidden">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            Thank you for your message! I'll get back to you soon.
+                        </div>
+                        
+                        <div id="error-message" class="error-message hidden">
+                            <i class="fas fa-exclamation-circle mr-2"></i>
+                            Please fill in all required fields correctly.
+                        </div>
+                        
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
+                                        <i class="fas fa-user mr-2"></i>Name *
+                                    </label>
+                                    <input type="text" id="name" name="name" required 
+                                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <span class="text-red-500 text-sm hidden" id="name-error">Please enter your name</span>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                                        <i class="fas fa-envelope mr-2"></i>Email *
+                                    </label>
+                                    <input type="email" id="email" name="email" required 
+                                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <span class="text-red-500 text-sm hidden" id="email-error">Please enter a valid email</span>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fas fa-tag mr-2"></i>Subject *
+                                </label>
+                                <input type="text" id="subject" name="subject" required 
+                                       class="form-input w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <span class="text-red-500 text-sm hidden" id="subject-error">Please enter a subject</span>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fas fa-comment mr-2"></i>Message *
+                                </label>
+                                <textarea id="message" name="message" rows="5" required 
+                                          class="form-input w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                                <span class="text-red-500 text-sm hidden" id="message-error">Please enter your message</span>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <input type="checkbox" id="newsletter" name="newsletter" class="mr-3">
+                                <label for="newsletter" class="text-sm text-gray-600">
+                                    Subscribe to my newsletter for updates and insights
+                                </label>
+                            </div>
+                            
+                            <button type="submit" 
+                                    class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 px-6 rounded-md hover:from-blue-700 hover:to-purple-700 transition-colors font-semibold">
+                                <i class="fas fa-paper-plane mr-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-gradient">Frequently Asked Questions</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Common questions about my services and availability</p>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="fade-in bg-white p-6 rounded-md shadow-lg">
+                    <h3 class="text-lg font-semibold mb-2">What types of projects do you work on?</h3>
+                    <p class="text-gray-600">I specialize in full-stack web applications, mobile apps, backend systems, and API development. I work with modern technologies like React, Node.js, and cloud platforms.</p>
+                </div>
+                
+                <div class="fade-in bg-white p-6 rounded-md shadow-lg">
+                    <h3 class="text-lg font-semibold mb-2">What's your typical project timeline?</h3>
+                    <p class="text-gray-600">Project timelines vary depending on complexity. Simple websites take 2-4 weeks, while complex applications can take 2-6 months. I always provide detailed timelines during consultation.</p>
+                </div>
+                
+                <div class="fade-in bg-white p-6 rounded-md shadow-lg">
+                    <h3 class="text-lg font-semibold mb-2">Do you work remotely?</h3>
+                    <p class="text-gray-600">Yes, I work remotely and have experience collaborating with teams across different time zones. I'm based in South Africa but work with clients worldwide.</p>
+                </div>
+                
+                <div class="fade-in bg-white p-6 rounded-md shadow-lg">
+                    <h3 class="text-lg font-semibold mb-2">What's your availability?</h3>
+                    <p class="text-gray-600">I'm currently available for new projects. I typically respond to inquiries within 24 hours and can start new projects within 1-2 weeks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-gradient">Jaydee</h3>
+                    <p class="text-gray-300 mb-4">Full Stack Developer crafting digital experiences with modern technologies.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <div class="space-y-2">
+                        <a href="index.html" class="block text-gray-300 hover:text-white transition-colors">Home</a>
+                        <a href="about.html" class="block text-gray-300 hover:text-white transition-colors">About</a>
+                        <a href="skills.html" class="block text-gray-300 hover:text-white transition-colors">Skills</a>
+                        <a href="projects.html" class="block text-gray-300 hover:text-white transition-colors">Projects</a>
+                        <a href="contact.html" class="block text-gray-300 hover:text-white transition-colors">Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p><i class="fas fa-envelope mr-2"></i>jaydee@email.com</p>
+                        <p><i class="fas fa-phone mr-2"></i>+27 (0) 82 123 4567</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>Polokwane, South Africa</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 Jaydee. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form validation and submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Hide previous messages
+            document.getElementById('success-message').classList.add('hidden');
+            document.getElementById('error-message').classList.add('hidden');
+            
+            // Clear previous errors
+            document.querySelectorAll('.text-red-500').forEach(error => {
+                error.classList.add('hidden');
+            });
+            
+            let isValid = true;
+            
+            // Validate name
+            const name = document.getElementById('name');
+            if (!name.value.trim()) {
+                document.getElementById('name-error').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            // Validate email
+            const email = document.getElementById('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email.value.trim() || !emailRegex.test(email.value)) {
+                document.getElementById('email-error').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            // Validate subject
+            const subject = document.getElementById('subject');
+            if (!subject.value.trim()) {
+                document.getElementById('subject-error').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            // Validate message
+            const message = document.getElementById('message');
+            if (!message.value.trim()) {
+                document.getElementById('message-error').classList.remove('hidden');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Show success message
+                document.getElementById('success-message').classList.remove('hidden');
+                this.reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('success-message').classList.add('hidden');
+                }, 5000);
+            } else {
+                // Show error message
+                document.getElementById('error-message').classList.remove('hidden');
+                
+                // Hide error message after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('error-message').classList.add('hidden');
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>

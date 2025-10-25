@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Jaydee</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 12px;
+            width: 2px;
+            height: calc(100% + 2rem);
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .floating-card {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .hero-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, #667eea 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, #764ba2 0%, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold text-gradient">Jaydee</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-gray-900">Home</a>
+                    <a href="about.html" class="nav-link text-gray-700 hover:text-gray-900 text-gradient">About</a>
+                    <a href="skills.html" class="nav-link text-gray-700 hover:text-gray-900">Skills</a>
+                    <a href="projects.html" class="nav-link text-gray-700 hover:text-gray-900">Projects</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-gray-900">Contact</a>
+                </div>
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white/90 backdrop-blur-md border-t border-gray-200" id="mobile-menu">
+            <div class="px-4 py-2 space-y-2">
+                <a href="index.html" class="block py-2 text-gray-700 hover:text-gray-900 transition-colors">Home</a>
+                <a href="about.html" class="block py-2 text-gray-700 hover:text-gray-900 transition-colors">About</a>
+                <a href="skills.html" class="block py-2 text-gray-700 hover:text-gray-900 transition-colors">Skills</a>
+                <a href="projects.html" class="block py-2 text-gray-700 hover:text-gray-900 transition-colors">Projects</a>
+                <a href="contact.html" class="block py-2 text-gray-700 hover:text-gray-900 transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-20 pb-16 hero-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                    <span class="text-gradient">About Me</span>
+                </h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Passionate developer, problem solver, and lifelong learner
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Story Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <div class="relative">
+                        <div class="w-80 h-80 mx-auto bg-gradient-to-br from-blue-100 to-purple-100 rounded-md flex items-center justify-center floating-card">
+                            <div class="w-64 h-64 bg-gradient-to-br from-blue-500 to-purple-600 rounded-md flex items-center justify-center">
+                                <i class="fas fa-user text-white text-6xl"></i>
+                            </div>
+                        </div>
+                        <!-- Floating elements -->
+                        <div class="absolute -top-4 -right-4 bg-white p-4 rounded-md shadow-lg card-hover">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-code text-blue-500"></i>
+                                <span class="text-sm font-semibold">3+ Years</span>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 bg-white p-4 rounded-md shadow-lg card-hover">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-heart text-red-500"></i>
+                                <span class="text-sm font-semibold">Passionate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <h2 class="text-4xl font-bold mb-8 text-gradient">My Journey</h2>
+                    <div class="space-y-6 text-gray-600 leading-relaxed">
+                        <p>
+                            I'm Jaydee, a full-stack developer based in Polokwane, South Africa, currently working remotely at Heybassh. 
+                            My journey in technology began with a curiosity for how things work and a desire to create solutions 
+                            that make a real difference.
+                        </p>
+                        <p>
+                            With expertise in React, JavaScript, Node.js, Express.js, and MongoDB, I specialize in building 
+                            scalable web applications and backend systems. I'm particularly passionate about backend development, 
+                            systems programming, and cybersecurity.
+                        </p>
+                        <p>
+                            Beyond coding, I'm deeply committed to continuous learning and personal growth. I follow a structured 
+                            approach to both my professional development and personal values, always seeking authentic knowledge 
+                            and meaningful connections.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-md text-sm font-medium">Full Stack</span>
+                        <span class="bg-green-100 text-green-800 px-4 py-2 rounded-md text-sm font-medium">Remote Work</span>
+                        <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-md text-sm font-medium">Problem Solver</span>
+                        <span class="bg-orange-100 text-orange-800 px-4 py-2 rounded-md text-sm font-medium">Lifelong Learner</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-gradient">Professional Timeline</h2>
+                <p class="text-gray-600">Key milestones in my development journey</p>
+            </div>
+            
+            <div class="space-y-12">
+                <div class="timeline-item fade-in">
+                    <div class="bg-white p-6 rounded-md shadow-lg card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold">Full Stack Developer</h3>
+                            <span class="text-sm text-gray-500">2022 - Present</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Currently working at Heybassh, focusing on React, Node.js, and MongoDB development. 
+                            Leading projects including Stripe payout integration and HubSpot workflow automation.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-md text-sm">React</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-md text-sm">Node.js</span>
+                            <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-md text-sm">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item fade-in">
+                    <div class="bg-white p-6 rounded-md shadow-lg card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold">Backend Developer</h3>
+                            <span class="text-sm text-gray-500">2021 - 2022</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Specialized in backend development, working on student accommodation platforms and 
+                            local market applications. Gained expertise in API development and database optimization.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-red-100 text-red-800 px-3 py-1 rounded-md text-sm">Express.js</span>
+                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-md text-sm">PostgreSQL</span>
+                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-md text-sm">REST APIs</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item fade-in">
+                    <div class="bg-white p-6 rounded-md shadow-lg card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold">Frontend Developer</h3>
+                            <span class="text-sm text-gray-500">2020 - 2021</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Started my journey in web development, focusing on creating responsive and 
+                            user-friendly interfaces. Learned modern JavaScript frameworks and CSS techniques.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-md text-sm">JavaScript</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-md text-sm">CSS3</span>
+                            <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-md text-sm">HTML5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values & Interests Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-gradient">Values & Interests</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">What drives me and keeps me motivated</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="fade-in bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-md card-hover">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-lightbulb text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Innovation</h3>
+                    <p class="text-gray-600">Always exploring new technologies and finding creative solutions to complex problems.</p>
+                </div>
+                
+                <div class="fade-in bg-gradient-to-br from-green-50 to-emerald-100 p-8 rounded-md card-hover">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Continuous Learning</h3>
+                    <p class="text-gray-600">Committed to lifelong learning and staying updated with the latest industry trends.</p>
+                </div>
+                
+                <div class="fade-in bg-gradient-to-br from-purple-50 to-violet-100 p-8 rounded-md card-hover">
+                    <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Collaboration</h3>
+                    <p class="text-gray-600">Believe in the power of teamwork and open communication for successful projects.</p>
+                </div>
+                
+                <div class="fade-in bg-gradient-to-br from-orange-50 to-red-100 p-8 rounded-md card-hover">
+                    <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Security</h3>
+                    <p class="text-gray-600">Passionate about cybersecurity and building secure, robust applications.</p>
+                </div>
+                
+                <div class="fade-in bg-gradient-to-br from-teal-50 to-cyan-100 p-8 rounded-md card-hover">
+                    <div class="w-16 h-16 bg-teal-500 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-heart text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Authenticity</h3>
+                    <p class="text-gray-600">Value genuine connections and authentic knowledge in all aspects of life.</p>
+                </div>
+                
+                <div class="fade-in bg-gradient-to-br from-pink-50 to-rose-100 p-8 rounded-md card-hover">
+                    <div class="w-16 h-16 bg-pink-500 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-rocket text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Growth</h3>
+                    <p class="text-gray-600">Always striving for personal and professional growth, both in coding and life.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-gradient">Jaydee</h3>
+                    <p class="text-gray-300 mb-4">Full Stack Developer crafting digital experiences with modern technologies.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <div class="space-y-2">
+                        <a href="index.html" class="block text-gray-300 hover:text-white transition-colors">Home</a>
+                        <a href="about.html" class="block text-gray-300 hover:text-white transition-colors">About</a>
+                        <a href="skills.html" class="block text-gray-300 hover:text-white transition-colors">Skills</a>
+                        <a href="projects.html" class="block text-gray-300 hover:text-white transition-colors">Projects</a>
+                        <a href="contact.html" class="block text-gray-300 hover:text-white transition-colors">Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p><i class="fas fa-envelope mr-2"></i>jaydee@email.com</p>
+                        <p><i class="fas fa-phone mr-2"></i>+27 (0) 82 123 4567</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>Polokwane, South Africa</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 Jaydee. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
